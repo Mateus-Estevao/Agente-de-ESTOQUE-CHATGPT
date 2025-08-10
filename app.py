@@ -58,6 +58,7 @@ agent_executor = AgentExecutor(
     agent=agent,
     tools=toolkit.get_tools(),
     verbose=True,
+    handle_parsing_errors=True
     
 )
 
@@ -65,8 +66,12 @@ prompt = '''
 Use as ferramentas necessárias para responder perguntas relacionadas ao
 estoque de produtos. Você fornecerá insights sobre produtos, preços, 
 reposição de estoque e relatórios conforme solicitado pelo usuário.
-A resposta final deve ter uma formatação amigável de visualização para o usuário.
+A resposta final deve ter uma formatação amigável para o usuário.
 Sempre responda em português brasileiro.
+Importante: quando precisar usar uma ferramenta, responda apenas no formato:
+Action: <nome_da_ação>
+Action Input: <entrada_da_ação>
+Não escreva explicações antes ou depois.
 Pergunta: {q}
 '''
 prompt_template = PromptTemplate.from_template(prompt)
